@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Chuom</title>
+    <link rel="icon" type="image/svg+xml" href="chuom-logo.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar .nav-link { color: #999 !important; transition: color 0.3s; }
+        .navbar .nav-link:hover, .navbar .nav-link.active { color: white !important; }
+        .navbar .navbar-brand { color: white !important; }
+        .navbar-toggler { border-color: white !important; }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important; }
+        .stat-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .stat-card:hover { background: #000; color: white; }
+        .stat-card:hover .text-muted { color: #ccc !important; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; }
+        .order-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .menu-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .review-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 15px; transition: all 0.3s; border-left: 4px solid transparent; }
+        .review-card:hover { transform: translateX(5px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); border-left-color: #ffc107; }
+        .settings-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn-black { background: #000; color: white; border: none; }
+        .btn-black:hover { background: #333; color: white; }
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+        .rating-number { font-size: 3rem; font-weight: 700; }
+        .business-closed-banner { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #dc3545; color: white; padding: 20px 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 9999; display: none; align-items: center; gap: 20px; }
+        .business-closed-banner.active { display: flex; }
+        
+        @media (max-width: 768px) {
+            .stat-card { padding: 15px; margin-bottom: 15px; }
+            .stat-number { font-size: 1.8rem; }
+            .rating-number { font-size: 2rem; }
+            .order-card, .menu-card, .review-card { padding: 15px; }
+            .navbar-toggler { border-color: white; }
+            .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+            .business-closed-banner { padding: 15px 20px; font-size: 0.9rem; }
+            .menu-card img { width: 80px !important; height: 80px !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand fw-bold" style="font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="35" height="35">
+                    <circle cx="50" cy="50" r="48" fill="#fff" stroke="#fff" stroke-width="2"/>
+                    <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#000"/>
+                    <circle cx="45" cy="75" r="4" fill="#000"/>
+                    <circle cx="60" cy="75" r="4" fill="#000"/>
+                    <path d="M 35 25 Q 33 20 35 15" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M 42 23 Q 40 18 42 13" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M 49 25 Q 47 20 49 15" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                    <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                </svg>
+                <span>Chuom Vendor</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('orders')">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('menu')">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('reviews')">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('settings')">Settings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="py-5 section-content active" id="dashboard">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-0">Dashboard</h2>
+                    <small class="text-muted">Mama Njeri's Kitchen</small>
+                </div>
+                <button class="btn btn-black" onclick="toggleBusinessStatus()">
+                    <i class="fas fa-power-off"></i> <span id="statusText">Close Business</span>
+                </button>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card" id="todayOrders">
+                        <div class="text-muted mb-2">Today's Orders</div>
+                        <div class="stat-number">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card" id="todayRevenue">
+                        <div class="text-muted mb-2">Today's Revenue</div>
+                        <div class="stat-number" style="font-size: 1.8rem;">KSh 0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card" id="pendingOrders">
+                        <div class="text-muted mb-2">Pending Orders</div>
+                        <div class="stat-number">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card" id="rating">
+                        <div class="text-muted mb-2">Rating</div>
+                        <div class="stat-number">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 class="mb-3">Recent Orders</h4>
+                    <div id="recentOrders"></div>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="mb-3">Quick Actions</h4>
+                    <div class="stat-card">
+                        <button class="btn btn-black w-100 mb-2" onclick="showSection('orders')">View All Orders</button>
+                        <button class="btn btn-outline-dark w-100 mb-2" onclick="showSection('menu')">Manage Menu</button>
+                        <button class="btn btn-outline-dark w-100" onclick="showSection('reviews')">View Reviews</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="py-5 section-content" id="orders">
+        <div class="container">
+            <h2 class="mb-4">Order Management</h2>
+            <div class="mb-4">
+                <button class="btn btn-black me-2 mb-2" onclick="filterOrders('all')">All</button>
+                <button class="btn btn-outline-dark me-2 mb-2" onclick="filterOrders('pending')">Pending</button>
+                <button class="btn btn-outline-dark me-2 mb-2" onclick="filterOrders('confirmed')">Confirmed</button>
+                <button class="btn btn-outline-dark me-2 mb-2" onclick="filterOrders('ready')">Ready</button>
+                <button class="btn btn-outline-dark me-2 mb-2" onclick="filterOrders('completed')">Completed</button>
+            </div>
+            <div id="ordersList"></div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="py-5 section-content" id="menu">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Menu Management</h2>
+                <button class="btn btn-black" data-bs-toggle="modal" data-bs-target="#addMenuModal">
+                    <i class="fas fa-plus"></i> Add Menu Item
+                </button>
+            </div>
+            <div id="menuList"></div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-5 section-content" id="reviews">
+        <div class="container">
+            <h2 class="mb-4">Customer Reviews</h2>
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card text-center" id="overallRating">
+                        <div class="rating-number">0</div>
+                        <div class="text-warning mb-2">⭐⭐⭐⭐⭐</div>
+                        <small class="text-muted">Based on 127 reviews</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center" id="foodQualityRating">
+                        <h5>Food Quality</h5>
+                        <div class="rating-number" style="font-size: 2rem;">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center" id="hygieneRating">
+                        <h5>Hygiene</h5>
+                        <div class="rating-number" style="font-size: 2rem;">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center" id="serviceRating">
+                        <h5>Service</h5>
+                        <div class="rating-number" style="font-size: 2rem;">0</div>
+                    </div>
+                </div>
+            </div>
+            <h4 class="mb-3">Recent Reviews</h4>
+            <div id="reviewsList"></div>
+        </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="py-5 section-content" id="settings">
+        <div class="container">
+            <h2 class="mb-4">Business Settings</h2>
+            
+            <div class="settings-card">
+                <h4 class="mb-4">Business Information</h4>
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Business Name</label>
+                            <input type="text" class="form-control" value="Mama Njeri's Kitchen">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="+254 700 000 000">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control" value="Nairobi CBD, Kenya">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3">Authentic Kenyan street food with the best nyama choma in town</textarea>
+                    </div>
+                    <button type="button" class="btn btn-black" onclick="alert('Settings saved!')">Save Changes</button>
+                </form>
+            </div>
+
+            <div class="settings-card">
+                <h4 class="mb-4">Business Hours</h4>
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Opening Time</label>
+                            <input type="time" class="form-control" value="08:00">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Closing Time</label>
+                            <input type="time" class="form-control" value="20:00">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-black" onclick="alert('Hours saved!')">Save Hours</button>
+                </form>
+            </div>
+
+            <div class="settings-card">
+                <h4 class="mb-4">Dietary Options</h4>
+                <form>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Vegetarian Options Available</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Vegan Options Available</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Halal Certified</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Gluten-Free Options</label>
+                    </div>
+                    <button type="button" class="btn btn-black" onclick="alert('Options saved!')">Save Options</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Menu Modal -->
+    <div class="modal fade" id="addMenuModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Menu Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Item Name</label>
+                        <input type="text" class="form-control" id="itemName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="itemDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price (KSh)</label>
+                        <input type="number" class="form-control" id="itemPrice">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-black" onclick="saveMenuItem()">Save Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Closed Banner -->
+    <div class="business-closed-banner" id="closedBanner">
+        <div>
+            <strong>Business Closed</strong>
+            <div><small>Customers cannot place orders</small></div>
+        </div>
+        <button class="btn btn-light btn-sm" onclick="toggleBusinessStatus()">Reopen Business</button>
+        <button class="btn btn-outline-light btn-sm" onclick="dismissBanner()">Dismiss</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor-script.js"></script>
+    <script src="ai-chat-mock.js"></script>
+    
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+        <button id="aiChatToggle" onclick="toggleAIChat()" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); border: 3px solid #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: all 0.3s; position: relative; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="45" height="45">
+                <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                <circle cx="45" cy="75" r="4" fill="#fff"/>
+                <circle cx="60" cy="75" r="4" fill="#fff"/>
+                <path d="M 35 25 Q 33 20 35 15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 42 23 Q 40 18 42 13" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 49 25 Q 47 20 49 15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+            </svg>
+        </button>
+        <div id="aiChatBox" style="display: none; position: absolute; bottom: 85px; right: 0; width: 380px; height: 550px; background: #fff; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); flex-direction: column; overflow: hidden;">
+            <div style="background: linear-gradient(135deg, #000 0%, #333 100%); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+                            <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                            <circle cx="45" cy="75" r="4" fill="#fff"/>
+                            <circle cx="60" cy="75" r="4" fill="#fff"/>
+                            <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                            <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong style="font-size: 16px;">Chuom AI</strong>
+                        <div style="font-size: 11px; opacity: 0.9;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; margin-right: 5px;"></span>Online</div>
+                    </div>
+                </div>
+                <button onclick="toggleAIChat()" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 18px; cursor: pointer; width: 35px; height: 35px; border-radius: 50%;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="aiChatMessages" style="flex: 1; overflow-y: auto; padding: 20px; background: linear-gradient(to bottom, #f8f9fa 0%, #fff 100%);">
+                <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); display: flex; align-items: center; justify-content: center; padding: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="35" height="35">
+                            <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                            <circle cx="45" cy="75" r="4" fill="#fff"/>
+                            <circle cx="60" cy="75" r="4" fill="#fff"/>
+                            <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                            <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div style="background: white; padding: 12px 16px; border-radius: 18px; max-width: 75%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); line-height: 1.6; font-size: 14px; border: 1px solid #f0f0f0;">
+                        <div style="font-weight: 600; margin-bottom: 5px; font-size: 13px;">👋 Welcome!</div>
+                        Hi! I'm your Chuom AI assistant. I can help you find food, track orders, and answer any questions about vendors!
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 18px; background: #fff; border-top: 1px solid #e8e8e8;">
+                <input type="text" id="aiChatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendAIMessage()" style="flex: 1; border: 2px solid #e8e8e8; border-radius: 25px; padding: 12px 18px; outline: none; font-size: 14px;">
+                <button onclick="sendAIMessage()" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); border: none; color: white; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

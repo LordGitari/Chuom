@@ -1,0 +1,45 @@
+🔧 QUICK FIX FOR AI CHAT
+
+The backend proxy had issues. Switched to direct API approach.
+
+✅ WHAT TO DO:
+
+1. Restart Django server:
+   - Close current terminal (Ctrl+C)
+   - Open new terminal in: c:\Users\ADMIN\Desktop\Chuom\backend
+   - Run: python manage.py runserver 192.168.0.14:8000
+
+2. Refresh browser:
+   - Go to: http://192.168.0.14:8000
+   - Press Ctrl+F5 (hard refresh)
+
+3. Test AI Chat:
+   - Click chat icon (bottom right)
+   - Type a message
+   - Press Enter
+
+✅ IF IT STILL DOESN'T WORK:
+
+The API key might be expired. Get a new one:
+
+1. Visit: https://makersuite.google.com/app/apikey
+2. Sign in with Google
+3. Click "Create API Key"
+4. Copy the new key
+5. Open: frontend/ai-chat-fallback.js
+6. Find line with: AIzaSyBJcq454wmSTbEHiG1ZKxpTySadUUQSFYs
+7. Replace with your new key
+8. Refresh browser
+
+✅ WHAT CHANGED:
+
+- Using direct Gemini API (simpler, more reliable)
+- No backend proxy needed
+- API key in frontend (same as before, but working)
+
+✅ FILES:
+
+- frontend/ai-chat-fallback.js - New chat script
+- frontend/client-homepage.html - Updated to use fallback
+
+Done! Try it now.

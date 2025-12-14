@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Chuom</title>
+    <link rel="icon" type="image/svg+xml" href="chuom-logo.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background: #000 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 0; }
+        .navbar .nav-link { color: #999 !important; transition: color 0.3s; }
+        .navbar .nav-link:hover { color: white !important; }
+        .navbar .navbar-brand { color: white !important; }
+        .navbar-toggler { border-color: white !important; }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important; }
+        .page-header { background: #000; color: white; padding: 40px 0; }
+        .order-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; transition: all 0.3s; }
+        .order-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .vendor-select-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; cursor: pointer; transition: all 0.3s; }
+        .vendor-select-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .menu-item { background: #f8f9fa; border-radius: 8px; padding: 15px; margin-bottom: 10px; }
+        .btn-black { background: #000; color: white; border: none; }
+        .btn-black:hover { background: #333; color: white; }
+        .badge-pending { background: #ffc107; }
+        .badge-confirmed { background: #17a2b8; }
+        .badge-ready { background: #28a745; }
+        .badge-completed { background: #6c757d; }
+        
+        @media (max-width: 768px) {
+            .page-header { padding: 30px 0; }
+            .page-header h1 { font-size: 1.8rem; }
+            .order-card { padding: 15px; }
+            .navbar-toggler { border-color: white; }
+            .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+            .menu-item img { width: 60px !important; height: 60px !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="client-homepage.html" style="font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="35" height="35">
+                    <circle cx="50" cy="50" r="48" fill="#fff" stroke="#fff" stroke-width="2"/>
+                    <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#000"/>
+                    <circle cx="45" cy="75" r="4" fill="#000"/>
+                    <circle cx="60" cy="75" r="4" fill="#000"/>
+                    <path d="M 35 25 Q 33 20 35 15" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M 42 23 Q 40 18 42 13" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M 49 25 Q 47 20 49 15" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                    <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                </svg>
+                <span>Chuom</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="client-homepage.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="my-orders.html">My Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold">My Orders</h1>
+            <p class="mb-1">Street. Eat. Repeat.</p>
+            <small>View your order history and place new pre-orders</small>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- New Order Section -->
+                <div class="col-lg-8">
+                    <div class="mb-4">
+                        <h3 class="mb-3">Place New Order</h3>
+                        <div id="featuredVendor" class="mb-3"></div>
+                        <button class="btn btn-outline-dark w-100" data-bs-toggle="modal" data-bs-target="#vendorModal">
+                            <i class="fas fa-search"></i> Browse All Vendors
+                        </button>
+                    </div>
+
+                    <!-- Order History -->
+                    <h3 class="mb-3">Order History</h3>
+                    <div id="orderHistory">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="col-lg-4">
+                    <div class="order-card">
+                        <h5 class="mb-3">Current Order</h5>
+                        <div id="currentOrder">
+                            <p class="text-muted text-center">No items in cart</p>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Total:</strong>
+                            <strong id="orderTotal">KSh 0</strong>
+                        </div>
+                        <button class="btn btn-black w-100 mt-3" onclick="placeOrder()" disabled id="placeOrderBtn">
+                            Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Selection Modal -->
+    <div class="modal fade" id="vendorModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Vendor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="vendorList" class="row">
+                        <!-- Vendors will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Selection Modal -->
+    <div class="modal fade" id="menuModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="menuModalTitle">Select Items</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Schedule Pickup Time (Optional)</label>
+                        <input type="datetime-local" class="form-control" id="pickupTime">
+                    </div>
+                    <div id="menuItems">
+                        <!-- Menu items will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-black" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Choose Payment Method</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-center mb-4">Total: KSh <span id="paymentAmount">0</span></h4>
+                    
+                    <div id="paymentOptions">
+                        <button class="btn btn-success w-100 mb-3" onclick="processPayment('mpesa')">
+                            <i class="fas fa-mobile-alt"></i> Pay with M-Pesa
+                        </button>
+                        <button class="btn btn-outline-dark w-100 mb-3" onclick="processPayment('cash')">
+                            <i class="fas fa-money-bill"></i> Cash on Pickup
+                        </button>
+                        <button class="btn btn-outline-dark w-100" onclick="processPayment('card')">
+                            <i class="fas fa-credit-card"></i> Pay with Card
+                        </button>
+                    </div>
+                    
+                    <div id="stkPush" style="display: none;">
+                        <div class="text-center">
+                            <div class="spinner-border text-success mb-3" role="status"></div>
+                            <h5>STK Push Sent</h5>
+                            <p class="text-muted">Check your phone and enter your M-Pesa PIN to complete payment</p>
+                            <small class="text-muted">Processing payment...</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background: #000; color: white;">
+        <div class="container text-center">
+            <small>&copy; 2025 Chuom. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="my-orders-script.js"></script>
+    <script src="ai-chat-mock.js"></script>
+    
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+        <button id="aiChatToggle" onclick="toggleAIChat()" style="width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); border: 3px solid #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: all 0.3s; position: relative; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="45" height="45">
+                <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                <circle cx="45" cy="75" r="4" fill="#fff"/>
+                <circle cx="60" cy="75" r="4" fill="#fff"/>
+                <path d="M 35 25 Q 33 20 35 15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 42 23 Q 40 18 42 13" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 49 25 Q 47 20 49 15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+            </svg>
+        </button>
+        <div id="aiChatBox" style="display: none; position: absolute; bottom: 85px; right: 0; width: 380px; height: 550px; background: #fff; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); flex-direction: column; overflow: hidden;">
+            <div style="background: linear-gradient(135deg, #000 0%, #333 100%); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; padding: 5px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+                            <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                            <circle cx="45" cy="75" r="4" fill="#fff"/>
+                            <circle cx="60" cy="75" r="4" fill="#fff"/>
+                            <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                            <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong style="font-size: 16px;">Chuom AI</strong>
+                        <div style="font-size: 11px; opacity: 0.9;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; margin-right: 5px;"></span>Online</div>
+                    </div>
+                </div>
+                <button onclick="toggleAIChat()" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 18px; cursor: pointer; width: 35px; height: 35px; border-radius: 50%;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="aiChatMessages" style="flex: 1; overflow-y: auto; padding: 20px; background: linear-gradient(to bottom, #f8f9fa 0%, #fff 100%);">
+                <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); display: flex; align-items: center; justify-content: center; padding: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="35" height="35">
+                            <path d="M 65 30 Q 75 30 75 40 L 75 60 Q 75 70 65 70 L 40 70 L 40 65 L 63 65 Q 68 65 68 60 L 68 40 Q 68 35 63 35 L 40 35 L 40 30 Z" fill="#fff"/>
+                            <circle cx="45" cy="75" r="4" fill="#fff"/>
+                            <circle cx="60" cy="75" r="4" fill="#fff"/>
+                            <ellipse cx="52" cy="50" rx="8" ry="3" fill="#FFD700" opacity="0.9"/>
+                            <circle cx="52" cy="47" r="5" fill="#FF6B6B" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div style="background: white; padding: 12px 16px; border-radius: 18px; max-width: 75%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); line-height: 1.6; font-size: 14px; border: 1px solid #f0f0f0;">
+                        <div style="font-weight: 600; margin-bottom: 5px; font-size: 13px;">👋 Welcome!</div>
+                        Hi! I'm your Chuom AI assistant. I can help you find food, track orders, and answer any questions about vendors!
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 18px; background: #fff; border-top: 1px solid #e8e8e8;">
+                <input type="text" id="aiChatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendAIMessage()" style="flex: 1; border: 2px solid #e8e8e8; border-radius: 25px; padding: 12px 18px; outline: none; font-size: 14px;">
+                <button onclick="sendAIMessage()" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #000 0%, #333 100%); border: none; color: white; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

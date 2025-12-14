@@ -1,0 +1,27 @@
+✅ MODEL UPDATED TO GEMINI-1.5-FLASH
+
+The old gemini-pro model is deprecated. Updated to gemini-1.5-flash.
+
+📝 WHAT CHANGED:
+
+- Old: gemini-pro (deprecated)
+- New: gemini-1.5-flash (current, faster, free tier)
+
+📁 FILES UPDATED:
+
+✓ backend/ai_views.py
+✓ frontend/ai-chat.js
+✓ frontend/ai-chat-fallback.js
+
+🚀 TO TEST:
+
+1. Restart Django:
+   cd backend
+   python manage.py runserver 192.168.0.14:8000
+
+2. Refresh browser (Ctrl+F5):
+   http://192.168.0.14:8000
+
+3. Click chat icon and send a message
+
+✅ DONE!
